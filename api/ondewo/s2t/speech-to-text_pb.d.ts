@@ -341,6 +341,8 @@ export class TranscriptionReturnOptions extends jspb.Message {
     setReturnWordTiming(value: boolean): TranscriptionReturnOptions;
     getReturnEndOfSpeechCandidate(): boolean;
     setReturnEndOfSpeechCandidate(value: boolean): TranscriptionReturnOptions;
+    getReturnTurnDecisions(): boolean;
+    setReturnTurnDecisions(value: boolean): TranscriptionReturnOptions;
 
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): TranscriptionReturnOptions.AsObject;
@@ -363,6 +365,7 @@ export namespace TranscriptionReturnOptions {
         returnAlternativeWordsNr: number,
         returnWordTiming: boolean,
         returnEndOfSpeechCandidate: boolean,
+        returnTurnDecisions: boolean,
     }
 }
 
@@ -630,6 +633,11 @@ export class TranscribeStreamResponse extends jspb.Message {
     getEndOfSpeechCandidate(): boolean;
     setEndOfSpeechCandidate(value: boolean): TranscribeStreamResponse;
 
+    hasTurnDecision(): boolean;
+    clearTurnDecision(): void;
+    getTurnDecision(): TurnDecision | undefined;
+    setTurnDecision(value?: TurnDecision): TranscribeStreamResponse;
+
     hasConfig(): boolean;
     clearConfig(): void;
     getConfig(): TranscribeRequestConfig | undefined;
@@ -657,12 +665,76 @@ export namespace TranscribeStreamResponse {
         utteranceStart: boolean,
         audioUuid: string,
         endOfSpeechCandidate: boolean,
+        turnDecision?: TurnDecision.AsObject,
         config?: TranscribeRequestConfig.AsObject,
     }
 
     export enum OneofConfigCase {
         ONEOF_CONFIG_NOT_SET = 0,
         CONFIG = 8,
+    }
+
+}
+
+export class TurnDecision extends jspb.Message { 
+    getOutcome(): TurnDecision.Outcome;
+    setOutcome(value: TurnDecision.Outcome): TurnDecision;
+    getTurnDetector(): TurnDecision.TurnDetector;
+    setTurnDetector(value: TurnDecision.TurnDetector): TurnDecision;
+
+    hasEndOfTurnProbability(): boolean;
+    clearEndOfTurnProbability(): void;
+    getEndOfTurnProbability(): number | undefined;
+    setEndOfTurnProbability(value: number): TurnDecision;
+
+    hasEndOfTurnProbabilityThreshold(): boolean;
+    clearEndOfTurnProbabilityThreshold(): void;
+    getEndOfTurnProbabilityThreshold(): number | undefined;
+    setEndOfTurnProbabilityThreshold(value: number): TurnDecision;
+    getSilenceSeconds(): number;
+    setSilenceSeconds(value: number): TurnDecision;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): TurnDecision.AsObject;
+    static toObject(includeInstance: boolean, msg: TurnDecision): TurnDecision.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: TurnDecision, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): TurnDecision;
+    static deserializeBinaryFromReader(message: TurnDecision, reader: jspb.BinaryReader): TurnDecision;
+}
+
+export namespace TurnDecision {
+    export type AsObject = {
+        outcome: TurnDecision.Outcome,
+        turnDetector: TurnDecision.TurnDetector,
+        endOfTurnProbability?: number,
+        endOfTurnProbabilityThreshold?: number,
+        silenceSeconds: number,
+    }
+
+    export enum Outcome {
+    OUTCOME_UNSPECIFIED = 0,
+    OUTCOME_NOT_FINISHED = 1,
+    OUTCOME_NO_VERDICT = 2,
+    OUTCOME_DICTATION_GUARD = 3,
+    OUTCOME_HOLD_UNCERTAIN = 4,
+    OUTCOME_HOLD_MIN_DELAY = 5,
+    OUTCOME_FINISHED = 6,
+    OUTCOME_HOLD_ELAPSED = 7,
+    OUTCOME_SILENCE_LIMIT = 8,
+    OUTCOME_END_OF_SPEECH = 9,
+    OUTCOME_MAX_UTTERANCE_DURATION = 10,
+    OUTCOME_END_OF_STREAM = 11,
+    }
+
+    export enum TurnDetector {
+    TURN_DETECTOR_UNSPECIFIED = 0,
+    TURN_DETECTOR_CHAT_LLM = 1,
+    TURN_DETECTOR_END_OF_UTTERANCE_LLM = 2,
+    TURN_DETECTOR_ONDEWO_DE = 3,
+    TURN_DETECTOR_ONDEWO_DE_FUSION = 4,
+    TURN_DETECTOR_PIPECAT_SMART_TURN = 5,
     }
 
 }

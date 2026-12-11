@@ -34,6 +34,11 @@ export class TranscribeRequestConfig extends jspb.Message {
     getPyannote(): Pyannote | undefined;
     setPyannote(value?: Pyannote): TranscribeRequestConfig;
 
+    hasSilero(): boolean;
+    clearSilero(): void;
+    getSilero(): Silero | undefined;
+    setSilero(value?: Silero): TranscribeRequestConfig;
+
     hasReturnOptions(): boolean;
     clearReturnOptions(): void;
     getReturnOptions(): TranscriptionReturnOptions | undefined;
@@ -59,6 +64,11 @@ export class TranscribeRequestConfig extends jspb.Message {
     getS2tCloudProviderConfig(): S2tCloudProviderConfig | undefined;
     setS2tCloudProviderConfig(value?: S2tCloudProviderConfig): TranscribeRequestConfig;
 
+    hasAcousticModelLookahead(): boolean;
+    clearAcousticModelLookahead(): void;
+    getAcousticModelLookahead(): number | undefined;
+    setAcousticModelLookahead(value: number): TranscribeRequestConfig;
+
     getOneofLanguageModelNameCase(): TranscribeRequestConfig.OneofLanguageModelNameCase;
     getOneofPostProcessingCase(): TranscribeRequestConfig.OneofPostProcessingCase;
     getOneofUtteranceDetectionCase(): TranscribeRequestConfig.OneofUtteranceDetectionCase;
@@ -83,11 +93,13 @@ export namespace TranscribeRequestConfig {
         postProcessing?: PostProcessingOptions.AsObject,
         utteranceDetection?: UtteranceDetectionOptions.AsObject,
         pyannote?: Pyannote.AsObject,
+        silero?: Silero.AsObject,
         returnOptions?: TranscriptionReturnOptions.AsObject,
         language?: string,
         task?: string,
         s2tServiceConfig?: google_protobuf_struct_pb.Struct.AsObject,
         s2tCloudProviderConfig?: S2tCloudProviderConfig.AsObject,
+        acousticModelLookahead?: number,
     }
 
     export enum OneofLanguageModelNameCase {
@@ -108,6 +120,7 @@ export namespace TranscribeRequestConfig {
     export enum VoiceActivityDetectionCase {
         VOICE_ACTIVITY_DETECTION_NOT_SET = 0,
         PYANNOTE = 6,
+        SILERO = 13,
     }
 
     export enum OneofReturnOptionsCase {
@@ -343,6 +356,8 @@ export class TranscriptionReturnOptions extends jspb.Message {
     setReturnEndOfSpeechCandidate(value: boolean): TranscriptionReturnOptions;
     getReturnTurnDecisions(): boolean;
     setReturnTurnDecisions(value: boolean): TranscriptionReturnOptions;
+    getReturnProcessingMetrics(): boolean;
+    setReturnProcessingMetrics(value: boolean): TranscriptionReturnOptions;
 
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): TranscriptionReturnOptions.AsObject;
@@ -366,6 +381,7 @@ export namespace TranscriptionReturnOptions {
         returnWordTiming: boolean,
         returnEndOfSpeechCandidate: boolean,
         returnTurnDecisions: boolean,
+        returnProcessingMetrics: boolean,
     }
 }
 
@@ -472,6 +488,8 @@ export class Transcription extends jspb.Message {
     getAlternativesList(): Array<TranscriptionAlternative>;
     setAlternativesList(value: Array<TranscriptionAlternative>): Transcription;
     addAlternatives(value?: TranscriptionAlternative, index?: number): TranscriptionAlternative;
+    getDetectedLanguage(): string;
+    setDetectedLanguage(value: string): Transcription;
 
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Transcription.AsObject;
@@ -489,6 +507,7 @@ export namespace Transcription {
         confidenceScore: number,
         wordsList: Array<WordDetail.AsObject>,
         alternativesList: Array<TranscriptionAlternative.AsObject>,
+        detectedLanguage: string,
     }
 }
 
@@ -638,6 +657,11 @@ export class TranscribeStreamResponse extends jspb.Message {
     getTurnDecision(): TurnDecision | undefined;
     setTurnDecision(value?: TurnDecision): TranscribeStreamResponse;
 
+    hasProcessingMetrics(): boolean;
+    clearProcessingMetrics(): void;
+    getProcessingMetrics(): ProcessingMetrics | undefined;
+    setProcessingMetrics(value?: ProcessingMetrics): TranscribeStreamResponse;
+
     hasConfig(): boolean;
     clearConfig(): void;
     getConfig(): TranscribeRequestConfig | undefined;
@@ -666,6 +690,7 @@ export namespace TranscribeStreamResponse {
         audioUuid: string,
         endOfSpeechCandidate: boolean,
         turnDecision?: TurnDecision.AsObject,
+        processingMetrics?: ProcessingMetrics.AsObject,
         config?: TranscribeRequestConfig.AsObject,
     }
 
@@ -777,6 +802,11 @@ export class TranscribeFileResponse extends jspb.Message {
     getAudioUuid(): string;
     setAudioUuid(value: string): TranscribeFileResponse;
 
+    hasProcessingMetrics(): boolean;
+    clearProcessingMetrics(): void;
+    getProcessingMetrics(): ProcessingMetrics | undefined;
+    setProcessingMetrics(value?: ProcessingMetrics): TranscribeFileResponse;
+
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): TranscribeFileResponse.AsObject;
     static toObject(includeInstance: boolean, msg: TranscribeFileResponse): TranscribeFileResponse.AsObject;
@@ -792,6 +822,90 @@ export namespace TranscribeFileResponse {
         transcriptionsList: Array<Transcription.AsObject>,
         time: number,
         audioUuid: string,
+        processingMetrics?: ProcessingMetrics.AsObject,
+    }
+}
+
+export class ProcessingMetrics extends jspb.Message { 
+    clearStepsList(): void;
+    getStepsList(): Array<ProcessingStep>;
+    setStepsList(value: Array<ProcessingStep>): ProcessingMetrics;
+    addSteps(value?: ProcessingStep, index?: number): ProcessingStep;
+    getDroppedSteps(): number;
+    setDroppedSteps(value: number): ProcessingMetrics;
+    getAudioReceivedSeconds(): number;
+    setAudioReceivedSeconds(value: number): ProcessingMetrics;
+    getElapsedSeconds(): number;
+    setElapsedSeconds(value: number): ProcessingMetrics;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): ProcessingMetrics.AsObject;
+    static toObject(includeInstance: boolean, msg: ProcessingMetrics): ProcessingMetrics.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: ProcessingMetrics, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): ProcessingMetrics;
+    static deserializeBinaryFromReader(message: ProcessingMetrics, reader: jspb.BinaryReader): ProcessingMetrics;
+}
+
+export namespace ProcessingMetrics {
+    export type AsObject = {
+        stepsList: Array<ProcessingStep.AsObject>,
+        droppedSteps: number,
+        audioReceivedSeconds: number,
+        elapsedSeconds: number,
+    }
+}
+
+export class ProcessingStep extends jspb.Message { 
+    getComponent(): string;
+    setComponent(value: string): ProcessingStep;
+    getStep(): string;
+    setStep(value: string): ProcessingStep;
+    getStreamTimeSeconds(): number;
+    setStreamTimeSeconds(value: number): ProcessingStep;
+    getStartSeconds(): number;
+    setStartSeconds(value: number): ProcessingStep;
+    getDurationMs(): number;
+    setDurationMs(value: number): ProcessingStep;
+
+    hasScore(): boolean;
+    clearScore(): void;
+    getScore(): number | undefined;
+    setScore(value: number): ProcessingStep;
+
+    hasThreshold(): boolean;
+    clearThreshold(): void;
+    getThreshold(): number | undefined;
+    setThreshold(value: number): ProcessingStep;
+    getDecision(): string;
+    setDecision(value: string): ProcessingStep;
+
+    getDetailsMap(): jspb.Map<string, string>;
+    clearDetailsMap(): void;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): ProcessingStep.AsObject;
+    static toObject(includeInstance: boolean, msg: ProcessingStep): ProcessingStep.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: ProcessingStep, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): ProcessingStep;
+    static deserializeBinaryFromReader(message: ProcessingStep, reader: jspb.BinaryReader): ProcessingStep;
+}
+
+export namespace ProcessingStep {
+    export type AsObject = {
+        component: string,
+        step: string,
+        streamTimeSeconds: number,
+        startSeconds: number,
+        durationMs: number,
+        score?: number,
+        threshold?: number,
+        decision: string,
+
+        detailsMap: Array<[string, string]>,
     }
 }
 
@@ -1159,6 +1273,11 @@ export class AcousticModels extends jspb.Message {
     getParakeet(): Parakeet | undefined;
     setParakeet(value?: Parakeet): AcousticModels;
 
+    hasNemotronStreaming(): boolean;
+    clearNemotronStreaming(): void;
+    getNemotronStreaming(): NemotronStreaming | undefined;
+    setNemotronStreaming(value?: NemotronStreaming): AcousticModels;
+
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): AcousticModels.AsObject;
     static toObject(includeInstance: boolean, msg: AcousticModels): AcousticModels.AsObject;
@@ -1181,6 +1300,7 @@ export namespace AcousticModels {
         s2tCloudServiceGoogle?: S2tCloudServiceGoogle.AsObject,
         s2tCloudServiceMicrosoft?: S2tCloudServiceMicrosoft.AsObject,
         parakeet?: Parakeet.AsObject,
+        nemotronStreaming?: NemotronStreaming.AsObject,
     }
 }
 
@@ -1478,6 +1598,86 @@ export namespace Parakeet {
         checkStatusTimeout: number,
         tritonServerHost: string,
         tritonServerPort: number,
+    }
+}
+
+export class NemotronStreaming extends jspb.Message { 
+    getTritonModelName(): string;
+    setTritonModelName(value: string): NemotronStreaming;
+
+    hasTritonModelVersion(): boolean;
+    clearTritonModelVersion(): void;
+    getTritonModelVersion(): string | undefined;
+    setTritonModelVersion(value: string): NemotronStreaming;
+    getOfflineTritonModelName(): string;
+    setOfflineTritonModelName(value: string): NemotronStreaming;
+
+    hasOfflineTritonModelVersion(): boolean;
+    clearOfflineTritonModelVersion(): void;
+    getOfflineTritonModelVersion(): string | undefined;
+    setOfflineTritonModelVersion(value: string): NemotronStreaming;
+
+    hasCheckStatusTimeout(): boolean;
+    clearCheckStatusTimeout(): void;
+    getCheckStatusTimeout(): number | undefined;
+    setCheckStatusTimeout(value: number): NemotronStreaming;
+    getTritonServerHost(): string;
+    setTritonServerHost(value: string): NemotronStreaming;
+
+    hasTritonServerPort(): boolean;
+    clearTritonServerPort(): void;
+    getTritonServerPort(): number | undefined;
+    setTritonServerPort(value: number): NemotronStreaming;
+
+    hasLanguage(): boolean;
+    clearLanguage(): void;
+    getLanguage(): string | undefined;
+    setLanguage(value: string): NemotronStreaming;
+
+    hasLookahead(): boolean;
+    clearLookahead(): void;
+    getLookahead(): number | undefined;
+    setLookahead(value: number): NemotronStreaming;
+
+    hasWordTiming(): boolean;
+    clearWordTiming(): void;
+    getWordTiming(): string | undefined;
+    setWordTiming(value: string): NemotronStreaming;
+    getFinalFromOffline(): boolean;
+    setFinalFromOffline(value: boolean): NemotronStreaming;
+    getApplyTranscribeNotFinalPeriod(): boolean;
+    setApplyTranscribeNotFinalPeriod(value: boolean): NemotronStreaming;
+
+    hasRequestTimeoutSeconds(): boolean;
+    clearRequestTimeoutSeconds(): void;
+    getRequestTimeoutSeconds(): number | undefined;
+    setRequestTimeoutSeconds(value: number): NemotronStreaming;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): NemotronStreaming.AsObject;
+    static toObject(includeInstance: boolean, msg: NemotronStreaming): NemotronStreaming.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: NemotronStreaming, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): NemotronStreaming;
+    static deserializeBinaryFromReader(message: NemotronStreaming, reader: jspb.BinaryReader): NemotronStreaming;
+}
+
+export namespace NemotronStreaming {
+    export type AsObject = {
+        tritonModelName: string,
+        tritonModelVersion?: string,
+        offlineTritonModelName: string,
+        offlineTritonModelVersion?: string,
+        checkStatusTimeout?: number,
+        tritonServerHost: string,
+        tritonServerPort?: number,
+        language?: string,
+        lookahead?: number,
+        wordTiming?: string,
+        finalFromOffline: boolean,
+        applyTranscribeNotFinalPeriod: boolean,
+        requestTimeoutSeconds?: number,
     }
 }
 
